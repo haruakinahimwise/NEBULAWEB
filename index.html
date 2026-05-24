@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>newbulaweb</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-soft: #0b1020;
+      --accent: #7c3aed;
+      --accent-soft: rgba(124, 58, 237, 0.2);
+      --accent-strong: #a855f7;
+      --text: #f9fafb;
+      --text-soft: #9ca3af;
+      --danger: #f97373;
+      --card: #0f172a;
+      --border: #1f2937;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+      --shadow-glow: 0 0 35px rgba(124, 58, 237, 0.55);
+      --blur: 18px;
+      --transition-fast: 0.15s ease-out;
+      --transition-med: 0.25s ease-out;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      width: 100%;
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      color: var(--text);
+      font-family: var(--font-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      height: 100%;
+      max-height: 720px;
+      border-radius: 28px;
+      background: radial-gradient(circle at top left, #111827 0, #020617 55%, #000 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      backdrop-filter: blur(var(--blur));
+    }
+
+    /* Top bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: linear-gradient(
+        90deg,
+        rgba(15, 23, 42, 0.9),
+        rgba(15, 23, 42, 0.6),
+        rgba(15, 23, 42, 0.9)
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(18px);
+      z-index: 5;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+    }
+
+    .dot.red {
+      background: #f97373;
+    }
+
+    .dot.yellow {
+      background: #facc15;
+    }
+
+    .dot.green {
+      background: #4ade80;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-orb {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: conic-gradient(
+        from 180deg,
+        #7c3aed,
+        #22d3ee,
+        #a855f7,
+        #22c55e,
+        #7c3aed
+      );
+      box-shadow: 0 0 18px rgba(129, 140, 248, 0.8);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-orb::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: inherit;
+      background: radial-gradient(circle at 30% 20%, #e5e7eb 0, transparent 45%);
+      opacity: 0.7;
+    }
+
+    .logo-text-main {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+    }
+
+    .logo-text-sub {
+      font-size: 0.7rem;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.7);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+    }
+
+    .pill-key {
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.65rem;
+      color: var(--text-soft);
+    }
+
+    /* Main layout */
+    .main {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 14px;
+      padding: 14px;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: radial-gradient(circle at top, #020617 0, #020617 45%, #000 100%);
+      border-radius: 22px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .profile-card {
+      padding: 10px;
+      border-radius: 16px;
+      background: linear-gradient(
+        135deg,
+        rgba(124, 58, 237, 0.18),
+        rgba(15, 23, 42, 0.95)
+      );
+      border: 1px solid rgba(129, 140, 248, 0.5);
+      box-shadow: var(--shadow-glow);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pfp {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #e5e7eb 0, #4b5563 40%, #020617 100%);
+      border: 2px solid rgba(248, 250, 252, 0.8);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pfp::after {
+      content: "H";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: rgba(15, 23, 42, 0.9);
+    }
+
+    .profile-meta {
+      flex: 1;
+    }
+
+    .profile-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .profile-tag {
+      font-size: 0.7rem;
+      color: var(--text-soft);
+    }
+
+    .profile-pill {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(129, 140, 248, 0.7);
+      color: #c4b5fd;
+    }
+
+    .sidebar-section-title {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+      padding: 0 2px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 9px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      color: var(--text-soft);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: var(--transition-med);
+    }
+
+    .nav-item-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-item-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #e5e7eb 0, #4b5563 40%, #020617 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    .nav-item-label {
+      font-size: 0.8rem;
+    }
+
+    .nav-item-badge {
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+    }
+
+    .nav-item.active {
+      border-color: rgba(129, 140, 248, 0.9);
+      background: radial-gradient(circle at top left, #111827 0, #020617 60%, #000 100%);
+      color: #e5e7eb;
+      box-shadow: 0 0 18px rgba(129, 140, 248, 0.7);
+    }
+
+    .nav-item.active .nav-item-badge {
+      border-color: rgba(129, 140, 248, 0.9);
+      color: #c4b5fd;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(55, 65, 81, 0.8);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.7rem;
+      color: var(--text-soft);
+    }
+
+    .sidebar-footer a {
+      color: #a5b4fc;
+      text-decoration: none;
+      font-size: 0.7rem;
+    }
+
+    /* Desktop area */
+    .desktop {
+      position: relative;
+      border-radius: 22px;
+      background: radial-gradient(circle at top, #020617 0, #020617 45%, #000 100%);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 14px;
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .desktop-bg-orbit {
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(59, 130, 246, 0.18), transparent 55%),
+        radial-gradient(circle at 90% 0%, rgba(236, 72, 153, 0.18), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(56, 189, 248, 0.18), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+      filter: blur(4px);
+    }
+
+    .desktop-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 10px;
+      height: 100%;
+    }
+
+    /* Search bar */
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-card {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.9);
+    }
+
+    .search-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #e5e7eb 0, #4b5563 40%, #020617 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .search-input {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .search-input::placeholder {
+      color: #6b7280;
+    }
+
+    .search-hint {
+      font-size: 0.7rem;
+      color: var(--text-soft);
+    }
+
+    .search-engine-select {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-soft);
+      font-size: 0.75rem;
+      padding: 6px 10px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .search-go-btn {
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: white;
+      font-size: 0.8rem;
+      padding: 7px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 18px rgba(124, 58, 237, 0.9);
+      transition: var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .search-go-btn:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 0 24px rgba(124, 58, 237, 1);
+    }
+
+    /* Quick stats row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 0.75rem;
+    }
+
+    .stat-card {
+      border-radius: 14px;
+      padding: 7px 9px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      color: var(--text-soft);
+    }
+
+    .stat-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.65rem;
+    }
+
+    .stat-value {
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .stat-pill {
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      align-self: flex-start;
+      margin-top: 2px;
+    }
+
+    /* Apps grid */
+    .apps-area {
+      display: grid;
+      grid-template-columns: 2.1fr 1.2fr;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .apps-grid-card {
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .apps-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .apps-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .apps-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #e5e7eb;
+    }
+
+    .apps-subtitle {
+      font-size: 0.7rem;
+    }
+
+    .apps-header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .apps-filter-pill {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .apps-filter-pill.active {
+      border-color: rgba(129, 140, 248, 0.9);
+      color: #c4b5fd;
+      box-shadow: 0 0 14px rgba(129, 140, 248, 0.7);
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .app-icon {
+      border-radius: 16px;
+      background: radial-gradient(circle at 30% 20%, #e5e7eb 0, #4b5563 40%, #020617 100%);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-icon:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.9);
+    }
+
+    .app-icon-main {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: conic-gradient(
+        from 180deg,
+        #7c3aed,
+        #22d3ee,
+        #a855f7,
+        #22c55e,
+        #7c3aed
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #020617;
+      font-weight: 700;
+    }
+
+    .app-icon-label {
+      font-size: 0.7rem;
+      text-align: center;
+      color: #020617;
+      font-weight: 600;
+    }
+
+    .app-icon-tag {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-size: 0.55rem;
+      padding: 2px 5px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      border: 1px solid rgba(15, 23, 42, 0.9);
+    }
+
+    .app-icon.alt {
+      background: radial-gradient(circle at 30% 20%, #020617 0, #020617 40%, #020617 100%);
+      border-color: rgba(31, 41, 55, 0.9);
+    }
+
+    .app-icon.alt .app-icon-main {
+      background: radial-gradient(circle at 30% 20%, #e5e7eb 0, #4b5563 40%, #020617 100%);
+      color: #020617;
+    }
+
+    .app-icon.alt .app-icon-label {
+      color: #e5e7eb;
+    }
+
+    /* Right column: widgets */
+    .widgets-card {
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .widget {
+      border-radius: 14px;
+      padding: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .widget-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+    }
+
+    .widget-title {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.65rem;
+      color: #e5e7eb;
+    }
+
+    .widget-pill {
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .widget-body {
+      font-size: 0.75rem;
+    }
+
+    .widget-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .widget-link {
+      font-size: 0.7rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .widget-link.primary {
+      border-color: rgba(129, 140, 248, 0.9);
+      color: #c4b5fd;
+    }
+
+    .widget-log {
+      max-height: 80px;
+      overflow-y: auto;
+      padding-right: 2px;
+      font-size: 0.7rem;
+    }
+
+    .widget-log-line {
+      opacity: 0.85;
+    }
+
+    /* Bottom bar */
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      font-size: 0.7rem;
+      color: var(--text-soft);
+      background: linear-gradient(
+        90deg,
+        rgba(15, 23, 42, 0.9),
+        rgba(15, 23, 42, 0.6),
+        rgba(15, 23, 42, 0.9)
+      );
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(18px);
+      z-index: 5;
+    }
+
+    .taskbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .task-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .task-icon.active {
+      border-color: rgba(129, 140, 248, 0.9);
+      box-shadow: 0 0 14px rgba(129, 140, 248, 0.7);
+    }
+
+    .bottom-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .clock {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(55, 65, 81, 0.9);
+      border-radius: 999px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .main {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 8px;
+      }
+      .app-shell {
+        border-radius: 18px;
+      }
+      .apps-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .apps-area {
+        grid-template-columns: 1fr;
+      }
+      .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top bar -->
+    <div class="top-bar">
+      <div class="top-left">
+        <div class="window-dots">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+        </div>
+        <div class="logo">
+          <div class="logo-orb"></div>
+          <div>
+            <div class="logo-text-main">newbulaweb</div>
+            <div class="logo-text-sub">client-side nebula shell</div>
+          </div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span>Frontend‑only mode</span>
+        </div>
+        <div class="pill">
+          <span class="pill-key">⌘</span>
+          <span class="pill-key">K</span>
+          <span>Command palette</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="profile-card">
+          <div class="pfp"></div>
+          <div class="profile-meta">
+            <div class="profile-name">haruaki</div>
+            <div class="profile-tag">owner • newbulaweb</div>
+          </div>
+          <div class="profile-pill">root</div>
+        </div>
+
+        <div>
+          <div class="sidebar-section-title">Spaces</div>
+          <div class="nav-list">
+            <div class="nav-item active" data-view="home">
+              <div class="nav-item-main">
+                <div class="nav-item-icon">🏠</div>
+                <div class="nav-item-label">Home desktop</div>
+              </div>
+              <div class="nav-item-badge">default</div>
+            </div>
+            <div class="nav-item" data-view="study">
+              <div class="nav-item-main">
+                <div class="nav-item-icon">📚</div>
+                <div class="nav-item-label">Study layout</div>
+              </div>
+              <div class="nav-item-badge">beta</div>
+            </div>
+            <div class="nav-item" data-view="games">
+              <div class="nav-item-main">
+                <div class="nav-item-icon">🎮</div>
+                <div class="nav-item-label">Games grid</div>
+              </div>
+              <div class="nav-item-badge">pinned</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sidebar-section-title">Quick actions</div>
+          <div class="nav-list">
+            <div class="nav-item" id="clear-log-btn">
+              <div class="nav-item-main">
+                <div class="nav-item-icon">🧹</div>
+                <div class="nav-item-label">Clear activity log</div>
+              </div>
+              <div class="nav-item-badge">log</div>
+            </div>
+            <div class="nav-item" id="random-theme-btn">
+              <div class="nav-item-main">
+                <div class="nav-item-icon">🎨</div>
+                <div class="nav-item-label">Random accent</div>
+              </div>
+              <div class="nav-item-badge">theme</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div>v1 • frontend‑only shell</div>
+          <div>Hook engines later via links or backend.</div>
+          <div>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+              open repo (placeholder)
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Desktop -->
+      <section class="desktop">
+        <div class="desktop-bg-orbit"></div>
+        <div class="desktop-inner">
+          <!-- Search row -->
+          <div class="search-row">
+            <div class="search-card">
+              <div class="search-icon">🔍</div>
+              <div class="search-input-wrap">
+                <input
+                  id="search-input"
+                  class="search-input"
+                  placeholder="Search the nebula…"
+                />
+                <div class="search-hint">
+                  Type anything and hit Enter • engine is client‑side only for now
+                </div>
+              </div>
+            </div>
+            <select id="engine-select" class="search-engine-select">
+              <option value="https://www.google.com/search?q=">Google</option>
+              <option value="https://duckduckgo.com/?q=">DuckDuckGo</option>
+              <option value="https://www.bing.com/search?q=">Bing</option>
+            </select>
+            <button id="search-go-btn" class="search-go-btn">
+              <span>Launch</span> <span>↗</span>
+            </button>
+          </div>
+
+          <!-- Stats row -->
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-label">Session</div>
+              <div class="stat-value" id="stat-session">00:00</div>
+              <div class="stat-pill">uptime</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Apps opened</div>
+              <div class="stat-value" id="stat-apps">0</div>
+              <div class="stat-pill">this session</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Mode</div>
+              <div class="stat-value">Frontend‑only</div>
+              <div class="stat-pill">no backend attached</div>
+            </div>
+          </div>
+
+          <!-- Apps + widgets -->
+          <div class="apps-area">
+            <!-- Apps grid -->
+            <div class="apps-grid-card">
+              <div class="apps-header">
+                <div class="apps-header-left">
+                  <div class="apps-title">Pinned apps</div>
+                  <div class="apps-subtitle">
+                    Click to open in a new tab • edit links in code
+                  </div>
+                </div>
+                <div class="apps-header-right">
+                  <button class="apps-filter-pill active" data-filter="all">
+                    All
+                  </button>
+                  <button class="apps-filter-pill" data-filter="study">
+                    Study
+                  </button>
+                  <button class="apps-filter-pill" data-filter="fun">
+                    Fun
+                  </button>
+                </div>
+              </div>
+              <div class="apps-grid" id="apps-grid">
+                <!-- Apps injected by JS -->
+              </div>
+            </div>
+
+            <!-- Widgets -->
+            <div class="widgets-card">
+              <div class="widget">
+                <div class="widget-header">
+                  <div class="widget-title">Activity log</div>
+                  <div class="widget-pill">client‑side only</div>
+                </div>
+                <div id="activity-log" class="widget-log"></div>
+              </div>
+
+              <div class="widget">
+                <div class="widget-header">
+                  <div class="widget-title">Quick links</div>
+                  <div class="widget-pill">edit in code</div>
+                </div>
+                <div class="widget-body">
+                  <div class="widget-links">
+                    <button
+                      class="widget-link primary"
+                      data-url="https://github.com"
+                    >
+                      GitHub
+                    </button>
+                    <button
+                      class="widget-link"
+                      data-url="https://railway.app"
+                    >
+                      Railway
+                    </button>
+                    <button
+                      class="widget-link"
+                      data-url="https://developer.mozilla.org"
+                    >
+                      MDN
+                    </button>
+                    <button
+                      class="widget-link"
+                      data-url="https://codepen.io"
+                    >
+                      CodePen
+                    </button>
+                    <button
+                      class="widget-link"
+                      data-url="https://stackoverflow.com"
+                    >
+                      StackOverflow
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="widget">
+                <div class="widget-header">
+                  <div class="widget-title">Notes</div>
+                  <div class="widget-pill">local only</div>
+                </div>
+                <div class="widget-body">
+                  <textarea
+                    id="notes-area"
+                    style="
+                      width: 100%;
+                      min-height: 70px;
+                      max-height: 120px;
+                      resize: vertical;
+                      background: rgba(15, 23, 42, 0.9);
+                      border-radius: 10px;
+                      border: 1px solid rgba(55, 65, 81, 0.9);
+                      color: var(--text);
+                      font-size: 0.75rem;
+                      padding: 6px;
+                      outline: none;
+                    "
+                    placeholder="Write anything here… saved in localStorage as you type."
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="bottom-bar">
+      <div class="taskbar">
+        <div class="task-icon active">🌌</div>
+        <div class="task-icon">📚</div>
+        <div class="task-icon">🎮</div>
+      </div>
+      <div class="bottom-right">
+        <div class="status-dot"></div>
+        <div class="clock" id="clock"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Simple state ---
+    const activityLogEl = document.getElementById("activity-log");
+    const appsGridEl = document.getElementById("apps-grid");
+    const statAppsEl = document.getElementById("stat-apps");
+    const clockEl = document.getElementById("clock");
+    const notesArea = document.getElementById("notes-area");
+    const engineSelect = document.getElementById("engine-select");
+    const searchInput = document.getElementById("search-input");
+    const searchGoBtn = document.getElementById("search-go-btn");
+
+    let appsOpened = 0;
+    let sessionStart = Date.now();
+    let currentFilter = "all";
+
+    const apps = [
+      {
+        name: "YouTube",
+        tag: "fun",
+        emoji: "▶",
+        url: "https://www.youtube.com",
+      },
+      {
+        name: "Spotify",
+        tag: "fun",
+        emoji: "♪",
+        url: "https://open.spotify.com",
+      },
+      {
+        name: "Docs",
+        tag: "study",
+        emoji: "📄",
+        url: "https://docs.google.com",
+      },
+      {
+        name: "Drive",
+        tag: "study",
+        emoji: "☁",
+        url: "https://drive.google.com",
+      },
+      {
+        name: "GitHub",
+        tag: "study",
+        emoji: "🐙",
+        url: "https://github.com",
+      },
+      {
+        name: "Railway",
+        tag: "study",
+        emoji: "🚆",
+        url: "https://railway.app",
+      },
+      {
+        name: "MDN",
+        tag: "study",
+        emoji: "</>",
+        url: "https://developer.mozilla.org",
+      },
+      {
+        name: "Reddit",
+        tag: "fun",
+        emoji: "👽",
+        url: "https://www.reddit.com",
+      },
+      {
+        name: "Discord",
+        tag: "fun",
+        emoji: "💬",
+        url: "https://discord.com/app",
+      },
+      {
+        name: "Twitch",
+        tag: "fun",
+        emoji: "📺",
+        url: "https://www.twitch.tv",
+      },
+      {
+        name: "StackOverflow",
+        tag: "study",
+        emoji: "❓",
+        url: "https://stackoverflow.com",
+      },
+      {
+        name: "CodePen",
+        tag: "study",
+        emoji: "🧪",
+        url: "https://codepen.io",
+      },
+    ];
+
+    // --- Helpers ---
+    function logActivity(message) {
+      const time = new Date().toLocaleTimeString();
+      const line = document.createElement("div");
+      line.className = "widget-log-line";
+      line.textContent = `[${time}] ${message}`;
+      activityLogEl.prepend(line);
+    }
+
+    function renderApps() {
+      appsGridEl.innerHTML = "";
+      apps
+        .filter((app) => currentFilter === "all" || app.tag === currentFilter)
+        .forEach((app) => {
+          const div = document.createElement("div");
+          div.className = "app-icon alt";
+          div.innerHTML = `
+            <div class="app-icon-main">${app.emoji}</div>
+            <div class="app-icon-label">${app.name}</div>
+            <div class="app-icon-tag">${app.tag}</div>
+          `;
+          div.addEventListener("click", () => {
+            window.open(app.url, "_blank");
+            appsOpened++;
+            statAppsEl.textContent = appsOpened;
+            logActivity(`Opened app: ${app.name}`);
+          });
+          appsGridEl.appendChild(div);
+        });
+    }
+
+    function updateClock() {
+      const now = new Date();
+      clockEl.textContent = now.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    }
+
+    function updateSessionUptime() {
+      const diff = Date.now() - sessionStart;
+      const seconds = Math.floor(diff / 1000);
+      const minutes = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      const mm = String(minutes).padStart(2, "0");
+      const ss = String(s).padStart(2, "0");
+      document.getElementById("stat-session").textContent = `${mm}:${ss}`;
+    }
+
+    function loadNotes() {
+      const saved = localStorage.getItem("newbulaweb_notes");
+      if (saved != null) {
+        notesArea.value = saved;
+      }
+    }
+
+    function saveNotes() {
+      localStorage.setItem("newbulaweb_notes", notesArea.value);
+    }
+
+    function randomAccent() {
+      const colors = ["#7c3aed", "#22d3ee", "#a855f7", "#22c55e", "#f97316", "#ec4899"];
+      const pick = colors[Math.floor(Math.random() * colors.length)];
+      document.documentElement.style.setProperty("--accent", pick);
+      document.documentElement.style.setProperty("--accent-strong", pick);
+      logActivity(`Accent changed to ${pick}`);
+    }
+
+    // --- Event wiring ---
+    document.querySelectorAll(".apps-filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document
+          .querySelectorAll(".apps-filter-pill")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderApps();
+        logActivity(`Filter set to: ${currentFilter}`);
+      });
+    });
+
+    document.getElementById("clear-log-btn").addEventListener("click", () => {
+      activityLogEl.innerHTML = "";
+      logActivity("Activity log cleared.");
+    });
+
+    document.getElementById("random-theme-btn").addEventListener("click", () => {
+      randomAccent();
+    });
+
+    document.querySelectorAll(".widget-link").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const url = btn.dataset.url;
+        if (!url) return;
+        window.open(url, "_blank");
+        logActivity(`Opened quick link: ${url}`);
+      });
+    });
+
+    notesArea.addEventListener("input", () => {
+      saveNotes();
+    });
+
+    function performSearch() {
+      const q = searchInput.value.trim();
+      if (!q) return;
+      const base = engineSelect.value;
+      const url = base + encodeURIComponent(q);
+      window.open(url, "_blank");
+      logActivity(`Search: "${q}" via engine ${base}`);
+    }
+
+    searchGoBtn.addEventListener("click", performSearch);
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        performSearch();
+      }
+    });
+
+    // --- Init ---
+    renderApps();
+    loadNotes();
+    updateClock();
+    updateSessionUptime();
+    logActivity("newbulaweb frontend shell loaded.");
+
+    setInterval(updateClock, 1000 * 15);
+    setInterval(updateSessionUptime, 1000);
+  </script>
+</body>
+</html>
